@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN" data-lang="zh"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="龚睿阳的作品集。关注化学教育、数据可视化与交互设计，在线体验开源项目 WeChat Lens。">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="no-referrer">
+<meta property="og:title" content="龚睿阳 · Ruiyang Gong"><meta property="og:description" content="Chemistry, education and creative coding. Explore WeChat Lens and selected work.">
+<meta property="og:image" content="https://gonggry.github.io/cover.png">
+<title>龚睿阳 · Ruiyang Gong</title>
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css">
+<script>try{const d=document.documentElement,a=localStorage.getItem('rg-theme'),b=localStorage.getItem('rg-lang');d.dataset.theme=a|| (matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');if(b==='en'){d.lang=d.dataset.lang='en'}}catch{}</script>
+<script defer src="preview.js"></script>
+<script defer src="site.js"></script>
+</head><body id="top">
+<header><div class="wrap nav">
+<a href="#top" class="brand" aria-label="Ruiyang Gong"><img width="37" height="37" src="mark.svg" alt="">gonggry</a>
+<nav><a href="#work"><span>作品</span><span lang="en">Work</span></a>
+<a href="#about"><span>关于我</span><span lang="en">About</span></a>
+<a href="https://github.com/gonggry">GitHub ↗</a></nav>
+<div class="switches"><button id="lang" aria-label="Switch language"><span>EN</span><span lang="en">中文</span></button>
+<button id="theme" aria-label="切换明暗主题"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button></div>
+</div></header>
+<main class="wrap">
+<section class="hero">
+<div class="intro">
+<div class="micro"><b></b> Chemistry &nbsp; / &nbsp; Education &nbsp; / &nbsp; Code</div>
+<h1><span>龚睿阳</span><span lang="en">Ruiyang</span><strong><span>Ruiyang Gong</span><span lang="en">Gong</span><em>.</em></strong></h1>
+<p><span>我学化学，也写代码。喜欢把实验里的数据、课堂上的问题和日常的好奇心，做成可以亲手试一试的工具。</span><span lang="en">I study chemistry and build interactive tools for questions that come up in the lab, in class and in everyday life.</span></p>
+<div class="actions"><a class="primary" href="#work"><span>浏览作品</span><span lang="en">View work</span> <i>↓</i></a><a class="line" href="https://github.com/gonggry"><svg fill="currentColor" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 .8A11.3 11.3 0 0 0 8.4 22.9c.6.1.8-.2.8-.5v-2.2c-3.1.7-3.8-1.3-3.8-1.3-.5-1.3-1.2-1.7-1.2-1.7-1-.7.1-.7.1-.7 1.1 0 1.7 1.2 1.7 1.2 1 1.7 2.6 1.2 3.2.9.1-.7.4-1.2.7-1.5-2.5-.3-5.1-1.3-5.1-5.6 0-1.2.4-2.2 1.1-3-.1-.4-.5-1.5.1-3.1 0 0 .9-.3 3.1 1.1a10.4 10.4 0 0 1 5.7 0C17 5.1 18 5.4 18 5.4c.6 1.6.2 2.7.1 3.1.7.8 1.1 1.8 1.1 3 0 4.3-2.6 5.3-5.1 5.6.4.4.8 1.1.8 2.2v3.1c0 .3.2.6.8.5A11.3 11.3 0 0 0 12 .8Z"/></svg>GitHub ↗</a></div>
+</div>
+<div class="specimen" aria-hidden="true"><div class="orbit"></div><div class="orbit b"></div>
+<div class="glass"><img width="1152" height="768" src="molecule.webp" fetchpriority="high" alt=""></div>
+<small class="cap">FIG. 01 &nbsp; / &nbsp; MOLECULAR STUDY</small><div class="tick">+</div>
+</div></section>
+<section id="work"><div class="section-head"><h2><span>精选作品</span><span lang="en">Selected work</span></h2><small>01 — 04</small></div>
+<article class="featured"><div class="pitch">
+<div class="micro"><b></b>01 &nbsp;/&nbsp; OPEN SOURCE</div>
+<div class="wl"><img src="lens.svg" width="48" height="48" alt=""><h3>WeChat Lens</h3></div>
+<p><span>一周里，哪天聊得最多？从日历上点开那一天，翻翻当时聊了什么。还可以从词云和关系图回到对话片段。</span><span lang="en">When was the group chat busiest? Explore a calendar, a word cloud and a network of contacts, then jump back to the matching excerpts.</span></p>
+<div class="tags">PYTHON &nbsp; / &nbsp; JAVASCRIPT &nbsp; / &nbsp; CANVAS</div>
+<div class="actions"><a class="primary" href="./lens/index.html"><span>体验虚构对话</span><span lang="en">Try the demo</span> <i>↗</i></a><a class="line" href="https://github.com/gonggry/wechat-lens"><span>查看源码</span><span lang="en">Source</span> ↗</a></div></div>
+<div class="preview"><div class="plot"><div class="plothead"><div><span>每日消息量</span><span lang="en">Daily messages</span></div><div class="period"><button data-days="7" aria-pressed="true">7D</button><button data-days="30" aria-pressed="false">30D</button></div></div>
+<b id="total"></b><div id="bars"></div><div class="dates"><span id="first"></span><span id="last"></span></div><div class="caption"><span>数据来自虚构对话</span><span lang="en">Fictional conversations</span><output id="readout"></output></div></div></div>
+</article>
+<div id="cases"></div>
+</section>
+<section id="about"><div class="section-head"><h2><span>关于我</span><span lang="en">About me</span></h2><small>EDUCATION &amp; RESEARCH</small></div>
+<div class="bio"><div><p><span>在化学和生物学的师范学习中，我对两件事很感兴趣。实验数据能告诉我们什么？怎样让第一次接触这些概念的人也能看懂？</span><span lang="en">My teacher training in chemistry and biology keeps bringing me back to two questions. What can we learn from experimental data? How can we make it clear to someone seeing it for the first time?</span></p>
+<a class="line" href="https://orcid.org/0009-0003-6762-3683">ORCID ↗</a></div>
+<div class="notes">
+<h3><span>实验与数据</span><span lang="en">Experiments and data</span></h3>
+<p><span>从吸附实验的浓度变化到光谱峰形，我喜欢把原始记录、计算方法和图放在一起，方便复核每一步。</span><span lang="en">I like to keep measurements and calculations alongside the plots, from changes in concentration to spectral peaks.</span></p>
+<h3><span>教学与交互</span><span lang="en">Teaching and interaction</span></h3>
+<p><span>做学习工具时，我会先想学生在哪一步容易卡住，再决定该用一幅图、一道练习，还是一个能调参数的小实验。</span><span lang="en">I start with the step where a learner might get stuck, then choose a diagram, a practice question or a small experiment with adjustable parameters.</span></p>
+</div></div></section></main>
+<footer class="wrap"><a href="#top">© 2026 Ruiyang Gong ↑</a><div><a href="https://github.com/gonggry">GitHub ↗</a> <a href="https://github.com/gonggry/wechat-lens/issues"><span>项目反馈</span><span lang="en">Feedback</span> ↗</a></div></footer>
+</body></html>
