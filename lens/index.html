@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>WeChat Lens · 微信聊天可视化</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-QQwCENEeKTBEqw4BlHNl9a6tl65Yad6OajDG5tuGuUY='; img-src data:; style-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-mB8btQ5E08GtNj74nBWKb+KtokeaawYDtcynO5e5HJo='; img-src data:; style-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <style>
 /* ============================================================
@@ -538,6 +538,10 @@ function recentAvg(field){
 const THEME_KEY = 'wechat-lens-theme';
 let themeMode = 'auto';
 try { themeMode = localStorage.getItem(THEME_KEY) || 'auto'; } catch (e) {}
+try {
+  const legacy = localStorage.getItem('wechat-insights-theme');
+  if (!localStorage.getItem(THEME_KEY) && ['light','dark','auto'].includes(legacy)) themeMode = legacy;
+} catch (e) {}
 function applyTheme(mode){
   const root = document.documentElement;
   if(mode === 'auto'){ delete root.dataset.theme; }
@@ -1352,17 +1356,94 @@ function renderInfo(){
   let h = `<div class="info-sec"><h3>数据概况</h3><div class="info-kv">${kv.map(([k,v])=>`<div><b>${esc(v)}</b><span>${esc(k)}</span></div>`).join('')}</div></div>`;
   h += `<div class="info-sec"><h3>数据质量</h3><div class="info-note">时间戳解析成功率 <b style="color:var(--ink)">${pct(META.total-(q.bad_timestamp||0),META.total)}</b>（失败 ${fmt(q.bad_timestamp||0)} 条） · 发送者识别率 <b style="color:var(--ink)">${pct(META.total-(q.unresolved_sender||0),META.total)}</b>（未解析 ${fmt(q.unresolved_sender||0)} 条） · 原文抽样覆盖 ${pct(samples,META.total)} · 隐藏群剔除 ${fmt(q.hidden_messages||0)} 条 · JSON 解析失败 ${fmt(q.bad_json||0)} 行。</div></div>`;
   h += `<div class="info-sec"><h3>统计口径</h3><div class="info-note">好友 = 在「个人/其他会话」发言过的真实发送者（排除「系统」）。高频联系人榜、关系网络与上周联系人变化仅纳入好友，纯群成员与非好友公众号不计入。全局搜索基于 ${fmt(samples)} 条均匀抽样原文（每会话最多 130 条，总计最多 60,000 条，每条截取前 180 个字符），并非全量原文检索。</div></div>`;
-  h += '<div class="info-sec"><h3>报告与隐私</h3><div class="info-note">'+(META.demo ? '当前演示由程序编写的虚构对话生成。' : '个人报告内含会话名称和抽样原文，请勿公开或转发。')+' 已过滤 '+fmt(META.hidden_count)+' 个会话，报告不保存过滤名单。搜索历史仅保存在当前页面内存中。</div></div>';
+  h += '<div class="info-sec"><h3>报告与隐私</h3><div class="info-note">'+(META.demo ? '当前演示由程序编写的虚构对话生成。' : '个人报告内含会话名称和抽样原文，请勿公开或转发。')+' 已过滤 '+fmt(META.hidden_count)+' 个会话，报告不保存过滤名单。</div></div>';
+  if (!META.demo && META.hidden_count > 0) {
+    h += `<div class="info-sec"><h3>已隐藏的会话 · ${fmt(META.hidden_count)}</h3>
+      <label class="info-note">选择与此网页一起生成的 filtered_groups.txt，查看本机名单。
+      <input id="hiddenFile" type="file" accept=".txt" style="display:block;width:100%;margin:10px 0"></label>
+      <div id="hiddenNames" class="info-chips" aria-live="polite"></div>
+      <button id="copyHidden" class="btn-secondary" type="button" style="margin-top:10px" hidden>复制名单为文本</button></div>`;
+  }
+  h += `<div class="info-sec"><h3>最近搜索</h3>
+    <label class="info-note"><input type="checkbox" id="rememberSearch" ${rememberSearch ? 'checked' : ''}> 在这台设备上记住最近 8 次搜索</label>
+    <div class="info-note" id="historyStatus" role="status">默认只在当前页面保留。共用电脑请保持关闭。取消勾选会清除已保存的搜索词。</div>
+    <button class="btn-secondary" type="button" style="margin-top:10px" id="clearSearch">清空最近搜索</button></div>`;
   h += `<div class="info-sec"><h3>键盘快捷键</h3><div class="info-note">1–6 切换视图 · / 或 Ctrl/⌘+K 全局搜索 · ? 打开本说明 · ↑↓ / Enter 选择搜索结果 · Esc 关闭弹层</div></div>`;
   h += `<div class="info-sec"><h3>数据生成</h3><div class="info-note">源目录 ${esc(META.source||'—')} · 本次生成于 ${esc(META.generated||'—')}</div></div>`;
   box.innerHTML = h;
+  bindReportControls();
+}
+function bindReportControls(){
+  const toggle = $('#rememberSearch'), status = $('#historyStatus');
+  toggle.onchange = () => {
+    rememberSearch = toggle.checked;
+    if(!rememberSearch) recentSearches = [];
+    const ok = storeHistory();
+    toggle.checked = rememberSearch;
+    status.textContent = ok ? (rememberSearch ? '已开启。搜索词将保存在此浏览器中。' : '已关闭并清空。')
+      : '浏览器不允许更新本地存储，请在浏览器设置中检查。';
+  };
+  $('#clearSearch').onclick = () => {
+    recentSearches = [];
+    const ok = storeHistory();
+    toggle.checked = rememberSearch;
+    status.textContent = ok ? '最近搜索已清空。' : '已清空当前页面。请在浏览器中清除本地存储。';
+  };
+  const picker = $('#hiddenFile');
+  if (!picker) return;
+  const names = $('#hiddenNames'), copy = $('#copyHidden');
+  picker.onchange = async () => {
+    const file = picker.files[0];
+    copy.hidden = true;
+    copy.onclick = null;
+    names.textContent = '';
+    if (!file) return;
+    if (file.name !== 'filtered_groups.txt' || file.size > 4 * 1024 * 1024) {
+      names.textContent = '请在 local 文件夹里选择 filtered_groups.txt。';
+      return;
+    }
+    let values;
+    try { values = (await file.text()).split(/\r?\n/).filter(Boolean); }
+    catch { names.textContent = '文件读取失败，请重新选择。'; return; }
+    if (!picker.isConnected || picker.files[0] !== file) return;
+    if (values.length !== META.hidden_count) {
+      names.textContent = '名单数量与这份报告不一致，请选择同一次生成的文件。';
+      return;
+    }
+    for (const value of values) {
+      const chip = document.createElement('span');
+      chip.className = 'info-chip';
+      chip.style.overflowWrap = 'anywhere';
+      chip.textContent = value;
+      names.appendChild(chip);
+    }
+    copy.hidden = false;
+    copy.textContent = '复制名单为文本';
+    copy.onclick = async () => {
+      const text = values.join('\n');
+      let done = false;
+      try { await navigator.clipboard.writeText(text); done = true; }
+      catch {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        copy.after(ta);
+        ta.select();
+        try { done = document.execCommand('copy'); } catch {}
+        ta.remove();
+      }
+      copy.textContent = done ? '已复制到剪贴板' : '请手动选择上方名单复制';
+    };
+  };
 }
 function openInfo(){
   if(!INFO_OVERLAY) return;
   closeGS(); renderInfo();
   INFO_OVERLAY.classList.add('on');
 }
-function closeInfo(){ if(INFO_OVERLAY) INFO_OVERLAY.classList.remove('on'); }
+function closeInfo(){
+  if(INFO_OVERLAY) INFO_OVERLAY.classList.remove('on');
+  if($('#hiddenFile')) $('#infoBody').replaceChildren();
+}
 const infoBtn = $('#infoBtn');
 if(infoBtn) infoBtn.addEventListener('click', openInfo);
 const infoClose = $('#infoClose');
@@ -1378,11 +1459,29 @@ let gsBySender = false;  // 原文命中按发言人聚合显示（与按会话�
 let gsRange = 'all';     // 原文命中的时间范围：all | 30 | 90 | 365（仅作用于原文，不影响会话名命中）
 let gsLastConvHits = [], gsLastMsgAll = []; // 缓存本次命中的全量结果供 CSV 导出
 let recentSearches = [];
+// 只读取本页明确开启的记录，避免自动恢复旧版保存的私人搜索词。
+const GS_HIST_KEY = META.demo ? 'wechat-lens-demo-history' : 'wechat-lens-personal-history';
+let rememberSearch = false;
+try {
+  const saved = JSON.parse(localStorage.getItem(GS_HIST_KEY));
+  if(Array.isArray(saved)){
+    rememberSearch = true;
+    recentSearches = saved.filter(s=>typeof s==='string').slice(0,8);
+  }
+} catch {}
+function storeHistory(){
+  try {
+    if(rememberSearch) localStorage.setItem(GS_HIST_KEY, JSON.stringify(recentSearches));
+    else localStorage.removeItem(GS_HIST_KEY);
+    return true;
+  } catch { rememberSearch = false; return false; }
+}
 function gsTerms(q){ return String(q||'').trim().toLowerCase().split(/\s+/).filter(Boolean); }
 function gsHistory(){ return recentSearches; }
 function gsSaveHistory(q){
   const t = String(q || '').trim();
   if(t) recentSearches = [t, ...recentSearches.filter(x=>x!==t)].slice(0,8);
+  if(t && rememberSearch) storeHistory();
 }
 // 高亮：按位置扫描，避免正则转义与嵌套 <mark>；正则模式下按表达式匹配位置高亮
 function hs(text, key){
