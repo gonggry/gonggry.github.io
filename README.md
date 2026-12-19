@@ -14,7 +14,7 @@
 | --- | --- |
 | 从消息找到原文和上下文 | [WeChat Lens](https://github.com/gonggry/wechat-lens) |
 | 怎么比较组合商品的总价 | [配镜助手](https://github.com/gonggry/eyewear-assistant) |
-| 如何组织一门课的学习、练习和考试 | [人工智能素养课程](https://github.com/gonggry/ai-literacy-lab) |
+| 如何组织一门课的学习、练习和考试 | [人工智能素养学习与测试平台](https://github.com/gonggry/ai-literacy-lab) |
 | 浏览器里如何同步多人对战 | [萌宠格斗场](https://github.com/gonggry/pet-fighters-3d) |
 | 如何安排两队同卷、同步计时的知识竞赛 | [浙江省人工智能竞赛（AI+信息素养专项赛）极速对抗模拟系统](https://github.com/gonggry/ai-quiz-arena) |
 | 如何搜索相似题目、对照选项和答案 | [卡马杯答题助手](https://github.com/gonggry/kama-quiz) |

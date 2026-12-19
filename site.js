@@ -8,9 +8,9 @@ const studies=[
   ['组合选购与预算比较','Compare bundled purchases','选购工具','Eyewear Assistant',
    '商品需要搭配购买时，先检查兼容条件，再按总价比较。配镜助手把镜片和镜架放进同一份预算，列出候选理由和到店核对清单。换成其他商品，需要重新定义搭配规则和价格计算方式。',
    'Check compatibility before comparing total prices. Eyewear Assistant pairs frames with lenses, explains each match and lists what to confirm in person. Other products need their own pricing and compatibility rules.'],
-  ['课程学习与测评平台','Learning and assessment','教学设计','AI Literacy Lab',
-   '教师可以导入题库、按考点组卷、安排班级考试并分析成绩。学生可以分章学习、限时练习和复习错题。示例课程是人工智能素养，换课时需同步调整目录和组卷规则。',
-   'Teachers import questions, build papers and review results. Students practise by topic and revisit mistakes. Adapt the AI literacy example by changing the syllabus and exam rules.'],
+  ['人工智能素养学习与测试平台','AI literacy learning & assessment','教学设计','AI Literacy Lab',
+   '教师可以导入题库、按考点组卷、安排班级考试并分析成绩。学生可以分章学习、限时练习和复习错题。应用实例为浙江师范大学人工智能素养课程，附 7 道公开样题；换课时需同步调整课程目录和组卷规则。',
+   'Teachers import questions, build papers and review results. Students study by topic, practise and revisit mistakes. The example is the AI literacy course at Zhejiang Normal University, with seven sample questions; adapt the syllabus and exam rules for other courses.'],
   ['浏览器实时对战','Real-time browser games','游戏开发','Paw Fighters',
    '从键盘和触屏输入，到命中判定，再到两端看到同一场比赛，萌宠格斗场用一场格斗演示整个过程。先在训练基地试动作，再开好友房，观察另一端如何同步。',
    'Follow a key press or tap through hit detection and multiplayer updates. Practise a move in Paw Fighters, then open a room and see how the action appears to another player.'],
@@ -23,7 +23,7 @@ const studies=[
 ];
 const releases=[
  ['eyewear-assistant','配镜助手 · 镜片与镜架按整副预算筛选','Eyewear Assistant · compare complete pairs','2026 年浙江省人工智能竞赛一等奖（第一名）','First place · Zhejiang Provincial AI Competition 2026','2026 年全国 AI+ 信息素养大赛二等奖','Second prize · National AI + Information Literacy Competition 2026'],
- ['ai-literacy-lab','示例课程 · 人工智能素养｜自主练习、班级考试与成绩分析','AI literacy course · practice, exams and results'],
+ ['ai-literacy-lab','浙江师范大学人工智能素养学习与测试平台｜自主练习、班级考试与成绩分析','AI literacy platform at Zhejiang Normal University · practice, exams and results'],
  ['pet-fighters-3d','萌宠格斗场 · 触屏操作、房间匹配与 1v1 / 2v2 对战','Paw Fighters · touch controls, matchmaking and 1v1 or 2v2 play'],
  ['ai-quiz-arena','浙江省人工智能竞赛（AI+信息素养专项赛）极速对抗模拟系统','Zhejiang AI Competition · relay, buzzer and team rounds'],
  ['kama-quiz','卡马杯答题助手 · 12 个专题，10,375 道题','Kama Cup · 12 topics and 10,375 questions']
